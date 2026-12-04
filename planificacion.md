@@ -1,5 +1,16 @@
 # Plan de desarrollo - Simulador Franck-Hertz
 
+## Estado de avance
+
+- [x] Fase 0: alcance, variables, arquitectura inicial y estructura del repositorio.
+- [x] Fase 1: primer motor físico con colisiones inelásticas, barrido reproducible y curva de corriente.
+- [x] Fase 2: ruido de conteo, dispersión energética, baja densidad y saturación por descarga.
+- [x] Fase 3: interfaz inicial, montaje visual, controles, cursores y exportación CSV.
+- [ ] Fase 4: validación sistemática de parámetros y registro opcional en MLflow.
+- [ ] Fase 5: documento final, revisión de fuentes, capturas y ensayo de sustentación.
+
+La implementación inicial está en `app.py` y `src/`. Las casillas marcadas indican que existe una primera versión funcional; todavía requieren revisión científica, calibración de parámetros y refinamiento visual antes de la entrega final.
+
 ## 1. Propósito y criterio de éxito
 
 Construir un simulador web interactivo del experimento de Franck-Hertz en un gas de mercurio o neón. El usuario deberá barrer el voltaje acelerador, ajustar el potencial de frenado y la temperatura del horno, observar la corriente colectora con ruido y **medir por sí mismo** la separación entre mínimos o máximos para inferir la energía de excitación atómica.
