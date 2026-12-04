@@ -10,7 +10,8 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from src.calibration import perform_zero_calibration
-from src.config import GAS_PRESETS, SimulationParameters
+from src.config import GAS_PRESETS
+from src.parameters import SimulationParameters
 from src.simulator import SimulationResult, simulate_sweep
 
 

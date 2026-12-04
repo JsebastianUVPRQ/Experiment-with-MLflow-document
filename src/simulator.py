@@ -7,7 +7,7 @@ from typing import Any
 
 import numpy as np
 
-from .config import SimulationParameters
+from .parameters import SimulationParameters
 from .noise import current_noise_std_a, quantize_current
 from .physics import (
     collision_optical_depth,

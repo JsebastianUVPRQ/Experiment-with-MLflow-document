@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from .config import SimulationParameters
+from .parameters import SimulationParameters
 
 
 @dataclass(frozen=True)

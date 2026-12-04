@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from .config import GasPreset, SimulationParameters
+from .config import GasPreset
+from .parameters import SimulationParameters
 
 K_B = 1.380649e-23
 
