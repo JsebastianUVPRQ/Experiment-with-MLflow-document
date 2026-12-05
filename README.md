@@ -11,4 +11,6 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-La cámara 3D se puede orbitar arrastrando el ratón y acercar con la rueda. En el panel lateral se ajustan gas, temperatura, potencial de frenado, barrido, integración y ruido. Para la práctica, identifica los mínimos en la curva y mide sus separaciones con los campos de lectura; el resultado físico no se muestra automáticamente.
+La cámara 3D se puede orbitar arrastrando el ratón y acercar con la rueda. En el panel lateral se ajustan gas, temperatura, potencial de frenado, integración, ruido y la cantidad de muestras Monte Carlo. En **Adquisición de datos**, calibra primero el cero con cinco lecturas a 0 V. Luego inicia el barrido automático (un punto por segundo), páusalo cuando quieras o toma puntos manualmente. Repite lecturas en el mismo voltaje para medir su desviación estándar. Selecciona dos puntos medidos de la gráfica para colocar cursores; la separación solo se informa si ambos son mínimos locales. La corriente se presenta en pA con una resolución simulada de 0.1 pA. El ruido de disparo sigue la estadística de Poisson, el ruido del electrómetro se reduce como `1/sqrt(t)`, y la incertidumbre numérica Monte Carlo se muestra por separado. La amplitud de corriente, resolución y ruido del electrómetro son parámetros didácticos explícitos, no especificaciones de un equipo comercial.
+
+Las ecuaciones, parámetros didácticos y límites del modelo están descritos en [`docs/soporte.md`](docs/soporte.md).

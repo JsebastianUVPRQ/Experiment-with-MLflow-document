@@ -9,19 +9,25 @@ Crear un laboratorio web interactivo donde se observe en tres dimensiones el tub
 - Montaje 3D orbitable y ampliable: tubo de vidrio en corte transparente, cátodo emisor, rejilla aceleradora, colector, vapor atómico y trayectorias electrónicas.
 - La cámara 3D debe responder a la selección del gas, temperatura, potencial de frenado, voltaje instantáneo y fase de avance del haz.
 - Gráfica de corriente colectora frente a voltaje acelerador, adquisición por puntos, barras de incertidumbre y lectura de valores por hover.
+- Calibración de cero antes de adquirir, barrido automático pausable y modo de lectura manual punto a punto.
 - Lecturas manuales con dos cursores/voltajes y diferencia calculada; no mostrar automáticamente la energía de excitación configurada.
+- Cursores mediante selección de puntos ya medidos; solo aceptar la diferencia cuando ambos seleccionados sean mínimos locales.
 - Tabla exportable CSV con datos medidos y estado instrumental.
-- Controles para gas, temperatura, voltaje de frenado, límite y paso del barrido, integración, número de electrones, ruido y semilla reproducible.
+- Corriente medida en pA con corriente de emisión de referencia, offset de cero y resolución declarados; ruido de disparo, ruido del electrómetro e incertidumbre numérica Monte Carlo separados.
+- Botón para repetir el último voltaje y estimar la desviación estándar desde lecturas repetidas.
+- Controles para gas, temperatura, voltaje de frenado, límite y paso del barrido, integración, número de muestras Monte Carlo por segundo, ruido y semilla reproducible.
 - Estados observables: régimen nominal, densidad baja/alta, ruido excesivo y descarga/saturación.
 
 ## Requisitos físicos
 
 1. Energía adquirida aproximada: `E = max(Va - Vcontacto + dispersión, 0)` en eV.
 2. Umbral de excitación: mercurio 4.90 eV; neón 18.60 eV en el modelo didáctico. Documentar los valores y sus fuentes antes de la entrega final.
-3. La densidad relativa del vapor varía con la temperatura mediante una aproximación de Clausius-Clapeyron; reducir la temperatura disminuye la probabilidad de colisión.
-4. Las colisiones inelásticas sustraen paquetes discretos de energía. La probabilidad de transmisión al colector depende de la energía residual frente al potencial de frenado.
-5. El ruido combina dispersión energética y fluctuación estadística/instrumental. Un mayor tiempo de integración debe reducir la fluctuación sin cambiar la media física.
-6. Por encima del umbral de descarga la lectura entra en saturación y deja de ser válida para inferir la separación de niveles.
+3. Para Hg, la presión de vapor usa `log10(p[Torr]) = -3332.7/T + 10.5457 - 0.848 log10(T)`; `n = p/(kBT)` y `lambda = 1/(sqrt(2) pi n r^2)`. El Ne se representa como gas sellado ideal a volumen fijo.
+4. Las distancias de vuelo libre son exponenciales, `s = -lambda ln(U)`. En el campo uniforme, `E(x) = E0 + (Va - Vcontacto)x/L - Nexc Eexc`; al superar el primer umbral se sortea una excitación inelástica y se resta `Eexc`.
+5. La probabilidad de transmisión estima la corriente media `I = Ifondo + Iemision Ptrans`, con `Iemision = 500 pA` didácticos. La lectura incluye ruido de disparo Poisson `sigma_shot = sqrt(e I/t)`, ruido del electrómetro `sigma_instr = 0.8 pA * escala / sqrt(t)` y cuantización de 0.1 pA. Se calibran cinco lecturas de cero.
+6. La incertidumbre Monte Carlo `sigma_MC = Iemision sqrt(Ptrans(1-Ptrans)/N)` es incertidumbre numérica, separada de los ruidos físicos del instrumento. `N` crece con el tiempo de integración. Repeticiones en el mismo voltaje permiten estimar la desviación estándar de lecturas adquiridas.
+7. La probabilidad de excitación condicional por colisión es una función suave didáctica del cociente `E/Eexc`; no representa una sección eficaz experimental tabulada. La corriente es de escala física (pA), aunque algunos parámetros instrumentales se eligen con fines pedagógicos.
+8. Por encima del umbral de descarga la lectura entra en saturación y deja de ser válida para inferir la separación de niveles.
 
 ## Diseño tridimensional
 
@@ -29,7 +35,7 @@ Crear un laboratorio web interactivo donde se observe en tres dimensiones el tub
 - Envolvente cilíndrica de vidrio translúcido para mantener los electrodos visibles.
 - Cátodo como placa emisora al extremo izquierdo; rejilla de alambres perpendicular al haz; colector al extremo derecho.
 - Átomos como puntos distribuidos en el volumen gaseoso. La abundancia visual responde a la temperatura, sin presentarse como conteo cuantitativo de partículas reales.
-- Haz como trayectorias doradas. Los marcadores rosados indican colisiones excitantes; su número aumenta con el voltaje instantáneo.
+- Haz como trayectoria Monte Carlo de un electrón real del mismo conjunto que determina la corriente. Los marcadores rosados coinciden con las colisiones excitantes de esa trayectoria.
 - Orbitación, zoom y hover mediante la cámara Plotly. Mantener etiquetas y unidades visibles.
 - Código 3D en funciones separadas del cálculo de la curva para facilitar evolución y rendimiento.
 
@@ -56,12 +62,14 @@ Crear un laboratorio web interactivo donde se observe en tres dimensiones el tub
 ### Fase 3 - Instrumentación y práctica
 
 - Conectar controles, gráfica, incertidumbre, cursor de voltaje y tabla de adquisición.
+- Guardar lecturas en el estado de sesión, bloquear barridos con parámetros mezclados y ocultar la curva ideal del modo estudiante.
 - Implementar exportación CSV y restablecimiento/reproducibilidad.
 - Guiar la secuencia de calibración, barrido, medición de intervalos y prueba de los límites.
 
 ### Fase 4 - Validación
 
 - Confirmar que los mínimos nominales tengan separación próxima al voltaje equivalente a la energía de excitación.
+- Separar ruido de disparo, ruido de instrumento e incertidumbre numérica Monte Carlo en la interfaz y en los datos exportados.
 - Comparar régimen nominal con baja temperatura, alta temperatura, alto ruido y saturación.
 - Revisar que el tiempo de integración cambie la dispersión, no el valor promedio.
 - Revisar escala, legibilidad, cámara y rendimiento de la escena 3D.
